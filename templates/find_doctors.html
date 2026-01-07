@@ -1,0 +1,322 @@
+{% extends "basic.html" %}
+{% load static %}
+
+{% block head %}
+<title>Find Doctors</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<style>
+  #map { height: 500px; width: 100%; }
+  .search-container { padding: 20px; background: white; margin: 20px; border-radius: 10px; }
+  .btn { padding: 10px 20px; margin: 5px; border: none; border-radius: 5px; cursor: pointer; }
+  .btn-primary { background: #007bff; color: white; }
+  .btn-success { background: #28a745; color: white; }
+  .form-control { width: 100%; padding: 10px; margin: 5px 0; border: 1px solid #ccc; border-radius: 5px; }
+  /* Custom DRS Icon Styling */
+  .doctor-icon-div {
+      text-align: center;
+      line-height: 40px;
+      font-size: 20px;
+      color: white;
+      background-color: #dc3545; /* Red for medical marker */
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      border: 3px solid #fff;
+      box-shadow: 0 0 5px rgba(0, 0, 0, 0.5);
+  }
+</style>
+{% endblock %}
+
+{% block body %}
+<div class="container">
+  <div class="search-container">
+    <h2>🏥 Find Doctors Near You</h2>
+
+    <div class="row">
+      <div class="col-md-4">
+        <label>Location:</label>
+        <input type="text" id="locationInput" class="form-control" placeholder="Enter city (e.g., Mumbai, Bandra)">
+      </div>
+
+      <div class="col-md-4">
+        <label>Specialty:</label>
+        <select id="specialtySelect" class="form-control">
+          <option value="">All Specialties</option>
+          {% for specialty in medical_specialties %}
+            <option value="{{ specialty }}">{{ specialty }}</option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div class="col-md-4">
+        <br>
+        <button class="btn btn-primary" onclick="searchDoctors()">🔍 Search More Doctors</button>
+        <button class="btn btn-success" onclick="useMyLocation()">📍 Use My Location</button>
+      </div>
+    </div>
+
+    <div id="status" style="margin: 10px 0; padding: 10px; background: #e7f3ff; border-radius: 5px; display: none;"></div>
+  </div>
+
+  <div id="map" style="margin: 20px; border-radius: 10px;"></div>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+let map = L.map('map').setView([20.5937, 78.9629], 5);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '© OpenStreetMap contributors'
+}).addTo(map);
+
+// Custom DRS Icon for doctors
+var MedicalIcon = L.divIcon({
+    className: 'custom-div-icon',
+    html: '<div class="doctor-icon-div"><i class="fas fa-stethoscope"></i></div>',
+    iconSize: [40, 40],
+    iconAnchor: [20, 40]
+});
+
+let doctorMarkers = [];
+
+// Load doctors from database
+try {
+    const doctors = JSON.parse('{{ doctors_json|escapejs }}');
+    console.log('Debug - Doctors data:', doctors);
+    console.log('Loaded', doctors.length, 'doctors from database');
+
+    // Make sure we have valid coordinates
+    doctors.forEach(doctor => {
+        if (!doctor.lat || !doctor.lng) {
+            console.warn('Doctor missing coordinates:', doctor.name);
+        }
+    });
+
+    doctors.forEach(doctor => {
+            if (doctor.lat && doctor.lng) {
+                const marker = L.marker([doctor.lat, doctor.lng], { icon: MedicalIcon }).addTo(map);
+
+                marker.bindPopup(`
+                    <div style="text-align: center; padding: 10px;">
+                        <h6>${doctor.name || 'Doctor'}</h6>
+                        <p><strong>${doctor.specialization || 'General Practitioner'}</strong></p>
+                        <p>📍 ${doctor.address || doctor.city || 'Mumbai'}</p>
+                        <p>⭐ Rating: ${doctor.rating || '4.0'}/5</p>
+                        ${doctor.fee ? `<p>💰 Fee: ₹${doctor.fee}</p>` : ''}
+                        <button onclick="bookConsultation('${doctor.username}')"
+                                style="background: #28a745; color: white; border: none; padding: 8px 16px; border-radius: 5px; cursor: pointer;">
+                            📅 Book Consultation
+                        </button>
+                        ${doctor.phone ? `<br><button onclick="callDoctor('${doctor.phone}')"
+                                style="background: #17a2b8; color: white; border: none; padding: 8px 16px; border-radius: 5px; cursor: pointer; margin-top: 5px;">
+                            📞 Call
+                        </button>` : ''}
+                        <br><button onclick="getDirections(${doctor.lat}, ${doctor.lng})"
+                                style="background: #ffc107; color: #343a40; border: none; padding: 8px 16px; border-radius: 5px; cursor: pointer; margin-top: 5px;">
+                            🗺️ Get Directions
+                        </button>
+                    </div>
+                `);
+
+                doctorMarkers.push(marker);
+            }
+        });
+
+        // Fit map to show all doctors
+        if (doctorMarkers.length > 0) {
+            const group = new L.featureGroup(doctorMarkers);
+            map.fitBounds(group.getBounds().pad(0.1));
+        }
+} catch(e) {
+    console.error('Error loading doctors:', e);
+    showStatus('⚠️ Error loading doctors from database.');
+}
+
+function showStatus(message) {
+    document.getElementById('status').innerHTML = message;
+    document.getElementById('status').style.display = 'block';
+}
+
+function viewLargerMap() {
+    const location = document.getElementById('locationInput').value.trim();
+    const specialty = document.getElementById('specialtySelect').value.trim();
+    let searchQuery = specialty ? specialty.toLowerCase() + ' doctor' : 'doctors';
+    if (location) {
+        searchQuery += ' near ' + location;
+    } else {
+        searchQuery += ' near me';
+    }
+    window.open(`https://www.google.com/maps/search/${encodeURIComponent(searchQuery)}`, '_blank');
+}
+
+function searchDoctors() {
+    const location = document.getElementById('locationInput').value.trim();
+    const specialty = document.getElementById('specialtySelect').value.trim();
+
+    showStatus('🌐 Searching doctors...');
+
+    // Geocode the location using OpenStreetMap Nominatim API
+    if (location) {
+        fetch(`https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(location)}`)
+            .then(response => response.json())
+            .then(data => {
+                if (data && data.length > 0) {
+                    const lat = parseFloat(data[0].lat);
+                    const lon = parseFloat(data[0].lon);
+
+                    // Add marker for searched location
+                    L.marker([lat, lon], {
+                        icon: L.icon({
+                            iconUrl: 'https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-green.png',
+                            iconSize: [25, 41]
+                        })
+                    }).addTo(map).bindPopup(`
+                        <div style="text-align: center; padding: 10px;">
+                            <h6>📍 ${location}</h6>
+                            ${specialty ? `<p>Searching for: ${specialty} doctors</p>` : ''}
+                            <button onclick="searchNearby(${lat}, ${lon})"
+                                    style="background: #28a745; color: white; border: none; padding: 8px 16px; border-radius: 5px; cursor: pointer;">
+                                🔍 Find Doctors Nearby
+                            </button>
+                            <button onclick="viewLargerMap()"
+                                    style="background: #17a2b8; color: white; border: none; padding: 8px 16px; border-radius: 5px; cursor: pointer; margin-top: 5px;">
+                                🗺️ View on Google Maps
+                            </button>
+                        </div>
+                    `).openPopup();
+
+                    map.setView([lat, lon], 13);
+                    showStatus('✅ Location found! Click the marker to find doctors nearby.');
+                } else {
+                    showStatus('⚠️ Location not found. Please try a different search.');
+                }
+            })
+            .catch(error => {
+                console.error('Error geocoding:', error);
+                showStatus('⚠️ Error searching location. Please try again.');
+            });
+    }
+
+    // Add a marker for the search area and handle Google Maps redirection
+    let searchQuery = specialty ? specialty.toLowerCase() + ' doctor' : 'doctors';
+    if (location) {
+        searchQuery += ' near ' + location;
+
+        // Add marker for the searched area
+        fetch(`https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(location)}`)
+            .then(response => response.json())
+            .then(data => {
+                if (data && data.length > 0) {
+                    const lat = parseFloat(data[0].lat);
+                    const lon = parseFloat(data[0].lon);
+
+                    L.marker([lat, lon], {
+                        icon: L.icon({
+                            iconUrl: 'https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-yellow.png',
+                            iconSize: [25, 41]
+                        })
+                    }).addTo(map).bindPopup(`
+                        <div style="text-align: center; padding: 10px;">
+                            <h6>🏥 Search Area: ${location}</h6>
+                            ${specialty ? `<p>Searching for: ${specialty} doctors</p>` : ''}
+                            <p>View doctors in Google Maps</p>
+                        </div>
+                    `).openPopup();
+
+                    map.setView([lat, lon], 13);
+                }
+            })
+            .catch(error => console.error('Error geocoding:', error));
+    }
+
+    // Open Google Maps in a new tab
+    window.open(`https://www.google.com/maps/search/${encodeURIComponent(searchQuery)}`, '_blank');
+
+}
+
+function useMyLocation() {
+    if (!navigator.geolocation) {
+        alert('Geolocation not supported');
+        return;
+    }
+
+    showStatus('📍 Getting your location...');
+
+    navigator.geolocation.getCurrentPosition(function(position) {
+        const lat = position.coords.latitude;
+        const lng = position.coords.longitude;
+
+        map.setView([lat, lng], 13);
+
+        L.marker([lat, lng], {
+            icon: L.icon({
+                iconUrl: 'https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-red.png',
+                iconSize: [25, 41]
+            })
+        }).addTo(map).bindPopup('📍 Your Location').openPopup();
+
+        const specialty = document.getElementById('specialtySelect').value.trim();
+        let searchQuery = specialty ? specialty.toLowerCase() + ' doctor near me' : 'doctors near me';
+
+        window.open(`https://www.google.com/maps/search/${encodeURIComponent(searchQuery)}/@${lat},${lng},15z`, '_blank');
+
+        showStatus(`✅ Location found! Google Maps opened + Real doctors from database shown on map`);
+    });
+}
+
+// Removed hardcoded doctors - now using real database doctors
+
+
+function bookConsultation(doctorUsername) {
+    window.location.href = `/make_consultation/${doctorUsername}`;
+}
+
+function callDoctor(phone) {
+    window.location.href = `tel:${phone}`;
+}
+
+function getDirections(lat, lng) {
+    const url = `https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}`;
+    window.open(url, '_blank');
+}
+
+function viewLargerMap() {
+    const location = document.getElementById('locationInput').value.trim();
+    const specialty = document.getElementById('specialtySelect').value.trim();
+    let searchQuery = specialty ? specialty.toLowerCase() + ' doctor' : 'doctors';
+    if (location) {
+        searchQuery += ' near ' + location;
+    } else {
+        searchQuery += ' near me';
+    }
+    window.open(`https://www.google.com/maps/search/${encodeURIComponent(searchQuery)}`, '_blank');
+}
+
+function searchNearby(lat, lon) {
+    // Find doctors within 5km radius of the searched location
+    const radiusKm = 5;
+    let foundDoctors = 0;
+
+    doctorMarkers.forEach(marker => {
+        const doctorLat = marker.getLatLng().lat;
+        const doctorLng = marker.getLatLng().lng;
+        const distance = map.distance([lat, lon], [doctorLat, doctorLng]) / 1000; // Convert to km
+
+        if (distance <= radiusKm) {
+            marker.openPopup();
+            foundDoctors++;
+        }
+    });
+
+    showStatus(`Found ${foundDoctors} doctor(s) within ${radiusKm}km of the searched location`);
+}
+
+// Auto-open first marker when doctors are found
+setTimeout(() => {
+    if (doctorMarkers.length > 0) {
+        doctorMarkers[0].openPopup();
+    }
+}, 1000);
+
+console.log('✅ Doctor finder ready!');
+</script>
+{% endblock %}

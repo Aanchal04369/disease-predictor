@@ -1,0 +1,69 @@
+{% extends "basic.html" %}
+{% load static %}
+
+{% block head %}
+<title>About - Predicare</title>
+{% endblock %}
+
+{% block body %}
+<div class="container mt-4 mb-5">
+  <div class="row justify-content-center">
+    <div class="col-md-10">
+      <div class="card">
+        <div class="card-body">
+          <h2 class="card-title text-center mb-4">About Predicare</h2>
+          
+          <div class="row">
+            <div class="col-md-12">
+              <h4>Our Mission</h4>
+              <p class="lead">
+                Predicare is an innovative healthcare platform that combines artificial intelligence with telemedicine 
+                to provide accessible healthcare solutions. Our mission is to empower individuals to take charge of 
+                their health through intelligent disease prediction and seamless doctor consultations.
+              </p>
+              
+              <h4>What We Do</h4>
+              <ul class="list-unstyled">
+                <li class="mb-2">🔬 <strong>AI-Powered Disease Prediction:</strong> Our advanced machine learning models analyze symptoms to predict potential health conditions with high accuracy.</li>
+                <li class="mb-2">💬 <strong>Telemedicine Consultations:</strong> Connect with certified doctors for professional medical advice and treatment plans.</li>
+                <li class="mb-2">🗺️ <strong>Doctor Discovery:</strong> Find nearby healthcare professionals using our interactive map feature.</li>
+                <li class="mb-2">📅 <strong>Appointment Management:</strong> Book and manage your medical appointments seamlessly.</li>
+              </ul>
+              
+              <h4>Our Technology</h4>
+              <p>
+                Predicare leverages state-of-the-art machine learning algorithms trained on medical datasets to provide 
+                reliable disease predictions. Our platform is built with Django and uses modern web technologies to 
+                ensure a smooth user experience.
+              </p>
+              
+              <h4>Why Choose Predicare?</h4>
+              <div class="row">
+                <div class="col-md-6">
+                  <ul class="list-unstyled">
+                    <li>✅ Fast and accurate symptom analysis</li>
+                    <li>✅ Access to qualified healthcare professionals</li>
+                    <li>✅ User-friendly interface</li>
+                  </ul>
+                </div>
+                <div class="col-md-6">
+                  <ul class="list-unstyled">
+                    <li>✅ Secure and private consultations</li>
+                    <li>✅ Comprehensive health tracking</li>
+                    <li>✅ Available 24/7</li>
+                  </ul>
+                </div>
+              </div>
+              
+              <div class="alert alert-info mt-4">
+                <strong>Important:</strong> Predicare is designed to assist in healthcare decisions but should not replace 
+                professional medical advice. Always consult with qualified healthcare providers for serious health concerns.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

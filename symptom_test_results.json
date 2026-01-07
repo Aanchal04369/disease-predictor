@@ -1,0 +1,926 @@
+[
+  {
+    "symptom": "itching",
+    "status": "SUCCESS",
+    "predicted_disease": "Malaria",
+    "confidence": 92.49995947480835,
+    "models_used": 2
+  },
+  {
+    "symptom": "skin_rash",
+    "status": "SUCCESS",
+    "predicted_disease": "GERD",
+    "confidence": 58.63216376138251,
+    "models_used": 2
+  },
+  {
+    "symptom": "nodal_skin_eruptions",
+    "status": "SUCCESS",
+    "predicted_disease": "Malaria",
+    "confidence": 92.5,
+    "models_used": 2
+  },
+  {
+    "symptom": "continuous_sneezing",
+    "status": "SUCCESS",
+    "predicted_disease": "Drug Reaction",
+    "confidence": 92.5,
+    "models_used": 2
+  },
+  {
+    "symptom": "shivering",
+    "status": "SUCCESS",
+    "predicted_disease": "Drug Reaction",
+    "confidence": 92.5,
+    "models_used": 2
+  },
+  {
+    "symptom": "chills",
+    "status": "SUCCESS",
+    "predicted_disease": "Drug Reaction",
+    "confidence": 92.5,
+    "models_used": 2
+  },
+  {
+    "symptom": "joint_pain",
+    "status": "SUCCESS",
+    "predicted_disease": "Hypothyroidism",
+    "confidence": 50.00000000000276,
+    "models_used": 2
+  },
+  {
+    "symptom": "stomach_pain",
+    "status": "SUCCESS",
+    "predicted_disease": "Jaundice",
+    "confidence": 92.49999962413995,
+    "models_used": 2
+  },
+  {
+    "symptom": "acidity",
+    "status": "SUCCESS",
+    "predicted_disease": "Chicken pox",
+    "confidence": 100.0,
+    "models_used": 2
+  },
+  {
+    "symptom": "ulcers_on_tongue",
+    "status": "SUCCESS",
+    "predicted_disease": "Chicken pox",
+    "confidence": 100.0,
+    "models_used": 2
+  },
+  {
+    "symptom": "muscle_wasting",
+    "status": "SUCCESS",
+    "predicted_disease": "Allergy",
+    "confidence": 92.5,
+    "models_used": 2
+  },
+  {
+    "symptom": "vomiting",
+    "status": "SUCCESS",
+    "predicted_disease": "Hyperthyroidism",
+    "confidence": 33.33333333333909,
+    "models_used": 2
+  },
+  {
+    "symptom": "burning_micturition",
+    "status": "SUCCESS",
+    "predicted_disease": "Urinary tract infection",
+    "confidence": 92.49930696691848,
+    "models_used": 2
+  },
+  {
+    "symptom": "spotting_ urination",
+    "status": "SUCCESS",
+    "predicted_disease": "Jaundice",
+    "confidence": 92.5,
+    "models_used": 2
+  },
+  {
+    "symptom": "fatigue",
+    "status": "SUCCESS",
+    "predicted_disease": "Hepatitis B",
+    "confidence": 58.63216370775024,
+    "models_used": 2
+  },
+  {
+    "symptom": "weight_gain",
+    "status": "SUCCESS",
+    "predicted_disease": "Drug Reaction",
+    "confidence": 48.857788650221,
+    "models_used": 2
+  },
+  {
+    "symptom": "anxiety",
+    "status": "SUCCESS",
+    "predicted_disease": "Drug Reaction",
+    "confidence": 48.857788650221,
+    "models_used": 2
+  },
+  {
+    "symptom": "cold_hands_and_feets",
+    "status": "SUCCESS",
+    "predicted_disease": "Drug Reaction",
+    "confidence": 48.857788650221,
+    "models_used": 2
+  },
+  {
+    "symptom": "mood_swings",
+    "status": "SUCCESS",
+    "predicted_disease": "Drug Reaction",
+    "confidence": 48.857788650221,
+    "models_used": 2
+  },
+  {
+    "symptom": "weight_loss",
+    "status": "SUCCESS",
+    "predicted_disease": "Dimorphic hemmorhoids(piles)",
+    "confidence": 100.0,
+    "models_used": 2
+  },
+  {
+    "symptom": "restlessness",
+    "status": "SUCCESS",
+    "predicted_disease": "Drug Reaction",
+    "confidence": 48.857788650221,
+    "models_used": 2
+  },
+  {
+    "symptom": "lethargy",
+    "status": "SUCCESS",
+    "predicted_disease": "Drug Reaction",
+    "confidence": 48.857788650221,
+    "models_used": 2
+  },
+  {
+    "symptom": "patches_in_throat",
+    "status": "SUCCESS",
+    "predicted_disease": "Allergy",
+    "confidence": 92.5,
+    "models_used": 2
+  },
+  {
+    "symptom": "irregular_sugar_level",
+    "status": "SUCCESS",
+    "predicted_disease": "Drug Reaction",
+    "confidence": 48.857788650221,
+    "models_used": 2
+  },
+  {
+    "symptom": "cough",
+    "status": "SUCCESS",
+    "predicted_disease": "Chicken pox",
+    "confidence": 99.99393117471917,
+    "models_used": 2
+  },
+  {
+    "symptom": "high_fever",
+    "status": "SUCCESS",
+    "predicted_disease": "Allergy",
+    "confidence": 92.5,
+    "models_used": 2
+  },
+  {
+    "symptom": "sunken_eyes",
+    "status": "SUCCESS",
+    "predicted_disease": "Dengue",
+    "confidence": 92.5,
+    "models_used": 2
+  },
+  {
+    "symptom": "breathlessness",
+    "status": "SUCCESS",
+    "predicted_disease": "Typhoid",
+    "confidence": 92.5,
+    "models_used": 2
+  },
+  {
+    "symptom": "sweating",
+    "status": "SUCCESS",
+    "predicted_disease": "Typhoid",
+    "confidence": 92.5,
+    "models_used": 2
+  },
+  {
+    "symptom": "dehydration",
+    "status": "SUCCESS",
+    "predicted_disease": "Dengue",
+    "confidence": 92.5,
+    "models_used": 2
+  },
+  {
+    "symptom": "indigestion",
+    "status": "SUCCESS",
+    "predicted_disease": "Hypoglycemia",
+    "confidence": 100.0,
+    "models_used": 2
+  },
+  {
+    "symptom": "headache",
+    "status": "SUCCESS",
+    "predicted_disease": "Hyperthyroidism",
+    "confidence": 92.49999973481408,
+    "models_used": 2
+  },
+  {
+    "symptom": "yellowish_skin",
+    "status": "SUCCESS",
+    "predicted_disease": "Hepatitis B",
+    "confidence": 99.99999999015472,
+    "models_used": 2
+  },
+  {
+    "symptom": "dark_urine",
+    "status": "SUCCESS",
+    "predicted_disease": "Dimorphic hemmorhoids(piles)",
+    "confidence": 99.99999946962816,
+    "models_used": 2
+  },
+  {
+    "symptom": "nausea",
+    "status": "SUCCESS",
+    "predicted_disease": "Fungal infection",
+    "confidence": 49.99999999877493,
+    "models_used": 2
+  },
+  {
+    "symptom": "loss_of_appetite",
+    "status": "SUCCESS",
+    "predicted_disease": "Hepatitis B",
+    "confidence": 58.632163888390856,
+    "models_used": 2
+  },
+  {
+    "symptom": "pain_behind_the_eyes",
+    "status": "SUCCESS",
+    "predicted_disease": "Drug Reaction",
+    "confidence": 48.857788650221,
+    "models_used": 2
+  },
+  {
+    "symptom": "back_pain",
+    "status": "SUCCESS",
+    "predicted_disease": "Diabetes ",
+    "confidence": 92.5,
+    "models_used": 2
+  },
+  {
+    "symptom": "constipation",
+    "status": "SUCCESS",
+    "predicted_disease": "Paralysis (brain hemorrhage)",
+    "confidence": 92.5,
+    "models_used": 2
+  },
+  {
+    "symptom": "abdominal_pain",
+    "status": "SUCCESS",
+    "predicted_disease": "Hypoglycemia",
+    "confidence": 99.99999999990905,
+    "models_used": 2
+  },
+  {
+    "symptom": "diarrhoea",
+    "status": "SUCCESS",
+    "predicted_disease": "Dengue",
+    "confidence": 92.5,
+    "models_used": 2
+  },
+  {
+    "symptom": "mild_fever",
+    "status": "SUCCESS",
+    "predicted_disease": "Drug Reaction",
+    "confidence": 48.857788650221,
+    "models_used": 2
+  },
+  {
+    "symptom": "yellow_urine",
+    "status": "SUCCESS",
+    "predicted_disease": "Drug Reaction",
+    "confidence": 48.857788650221,
+    "models_used": 2
+  },
+  {
+    "symptom": "yellowing_of_eyes",
+    "status": "SUCCESS",
+    "predicted_disease": "Hepatitis B",
+    "confidence": 99.99999924827989,
+    "models_used": 2
+  },
+  {
+    "symptom": "acute_liver_failure",
+    "status": "SUCCESS",
+    "predicted_disease": "Drug Reaction",
+    "confidence": 48.857788650221,
+    "models_used": 2
+  },
+  {
+    "symptom": "fluid_overload",
+    "status": "SUCCESS",
+    "predicted_disease": "Drug Reaction",
+    "confidence": 48.857788650221,
+    "models_used": 2
+  },
+  {
+    "symptom": "swelling_of_stomach",
+    "status": "SUCCESS",
+    "predicted_disease": "Chronic cholestasis",
+    "confidence": 100.0,
+    "models_used": 2
+  },
+  {
+    "symptom": "swelled_lymph_nodes",
+    "status": "SUCCESS",
+    "predicted_disease": "Drug Reaction",
+    "confidence": 48.857788650221,
+    "models_used": 2
+  },
+  {
+    "symptom": "malaise",
+    "status": "SUCCESS",
+    "predicted_disease": "Drug Reaction",
+    "confidence": 48.857788650221,
+    "models_used": 2
+  },
+  {
+    "symptom": "blurred_and_distorted_vision",
+    "status": "SUCCESS",
+    "predicted_disease": "Varicose veins",
+    "confidence": 100.0,
+    "models_used": 2
+  },
+  {
+    "symptom": "phlegm",
+    "status": "SUCCESS",
+    "predicted_disease": "Drug Reaction",
+    "confidence": 48.857788650221,
+    "models_used": 2
+  },
+  {
+    "symptom": "throat_irritation",
+    "status": "SUCCESS",
+    "predicted_disease": "Drug Reaction",
+    "confidence": 48.857788650221,
+    "models_used": 2
+  },
+  {
+    "symptom": "redness_of_eyes",
+    "status": "SUCCESS",
+    "predicted_disease": "Drug Reaction",
+    "confidence": 48.857788650221,
+    "models_used": 2
+  },
+  {
+    "symptom": "sinus_pressure",
+    "status": "SUCCESS",
+    "predicted_disease": "Drug Reaction",
+    "confidence": 48.857788650221,
+    "models_used": 2
+  },
+  {
+    "symptom": "runny_nose",
+    "status": "SUCCESS",
+    "predicted_disease": "Drug Reaction",
+    "confidence": 48.857788650221,
+    "models_used": 2
+  },
+  {
+    "symptom": "congestion",
+    "status": "SUCCESS",
+    "predicted_disease": "Drug Reaction",
+    "confidence": 48.857788650221,
+    "models_used": 2
+  },
+  {
+    "symptom": "chest_pain",
+    "status": "SUCCESS",
+    "predicted_disease": "Typhoid",
+    "confidence": 92.49999999826059,
+    "models_used": 2
+  },
+  {
+    "symptom": "weakness_in_limbs",
+    "status": "SUCCESS",
+    "predicted_disease": "Diabetes ",
+    "confidence": 92.5,
+    "models_used": 2
+  },
+  {
+    "symptom": "fast_heart_rate",
+    "status": "SUCCESS",
+    "predicted_disease": "Drug Reaction",
+    "confidence": 48.857788650221,
+    "models_used": 2
+  },
+  {
+    "symptom": "pain_during_bowel_movements",
+    "status": "SUCCESS",
+    "predicted_disease": "Paralysis (brain hemorrhage)",
+    "confidence": 92.5,
+    "models_used": 2
+  },
+  {
+    "symptom": "pain_in_anal_region",
+    "status": "SUCCESS",
+    "predicted_disease": "Paralysis (brain hemorrhage)",
+    "confidence": 92.5,
+    "models_used": 2
+  },
+  {
+    "symptom": "bloody_stool",
+    "status": "SUCCESS",
+    "predicted_disease": "Paralysis (brain hemorrhage)",
+    "confidence": 92.5,
+    "models_used": 2
+  },
+  {
+    "symptom": "irritation_in_anus",
+    "status": "SUCCESS",
+    "predicted_disease": "Paralysis (brain hemorrhage)",
+    "confidence": 92.5,
+    "models_used": 2
+  },
+  {
+    "symptom": "neck_pain",
+    "status": "SUCCESS",
+    "predicted_disease": "Diabetes ",
+    "confidence": 92.49999999997726,
+    "models_used": 2
+  },
+  {
+    "symptom": "dizziness",
+    "status": "SUCCESS",
+    "predicted_disease": "Diabetes ",
+    "confidence": 58.632163890083945,
+    "models_used": 2
+  },
+  {
+    "symptom": "cramps",
+    "status": "SUCCESS",
+    "predicted_disease": "Psoriasis",
+    "confidence": 100.0,
+    "models_used": 2
+  },
+  {
+    "symptom": "bruising",
+    "status": "SUCCESS",
+    "predicted_disease": "Psoriasis",
+    "confidence": 100.0,
+    "models_used": 2
+  },
+  {
+    "symptom": "obesity",
+    "status": "SUCCESS",
+    "predicted_disease": "Psoriasis",
+    "confidence": 100.0,
+    "models_used": 2
+  },
+  {
+    "symptom": "swollen_legs",
+    "status": "SUCCESS",
+    "predicted_disease": "Psoriasis",
+    "confidence": 100.0,
+    "models_used": 2
+  },
+  {
+    "symptom": "swollen_blood_vessels",
+    "status": "SUCCESS",
+    "predicted_disease": "Psoriasis",
+    "confidence": 100.0,
+    "models_used": 2
+  },
+  {
+    "symptom": "puffy_face_and_eyes",
+    "status": "SUCCESS",
+    "predicted_disease": "Drug Reaction",
+    "confidence": 48.857788650221,
+    "models_used": 2
+  },
+  {
+    "symptom": "enlarged_thyroid",
+    "status": "SUCCESS",
+    "predicted_disease": "Drug Reaction",
+    "confidence": 48.857788650221,
+    "models_used": 2
+  },
+  {
+    "symptom": "brittle_nails",
+    "status": "SUCCESS",
+    "predicted_disease": "Drug Reaction",
+    "confidence": 48.857788650221,
+    "models_used": 2
+  },
+  {
+    "symptom": "swollen_extremeties",
+    "status": "SUCCESS",
+    "predicted_disease": "Drug Reaction",
+    "confidence": 48.857788650221,
+    "models_used": 2
+  },
+  {
+    "symptom": "excessive_hunger",
+    "status": "SUCCESS",
+    "predicted_disease": "Varicose veins",
+    "confidence": 100.0,
+    "models_used": 2
+  },
+  {
+    "symptom": "extra_marital_contacts",
+    "status": "SUCCESS",
+    "predicted_disease": "Allergy",
+    "confidence": 92.5,
+    "models_used": 2
+  },
+  {
+    "symptom": "drying_and_tingling_lips",
+    "status": "SUCCESS",
+    "predicted_disease": "Drug Reaction",
+    "confidence": 48.857788650221,
+    "models_used": 2
+  },
+  {
+    "symptom": "slurred_speech",
+    "status": "SUCCESS",
+    "predicted_disease": "Drug Reaction",
+    "confidence": 48.857788650221,
+    "models_used": 2
+  },
+  {
+    "symptom": "knee_pain",
+    "status": "SUCCESS",
+    "predicted_disease": "Hypothyroidism",
+    "confidence": 100.0,
+    "models_used": 2
+  },
+  {
+    "symptom": "hip_joint_pain",
+    "status": "SUCCESS",
+    "predicted_disease": "Hypothyroidism",
+    "confidence": 100.0,
+    "models_used": 2
+  },
+  {
+    "symptom": "muscle_weakness",
+    "status": "SUCCESS",
+    "predicted_disease": "Peptic ulcer diseae",
+    "confidence": 92.5,
+    "models_used": 2
+  },
+  {
+    "symptom": "stiff_neck",
+    "status": "SUCCESS",
+    "predicted_disease": "Peptic ulcer diseae",
+    "confidence": 92.5,
+    "models_used": 2
+  },
+  {
+    "symptom": "swelling_joints",
+    "status": "SUCCESS",
+    "predicted_disease": "Peptic ulcer diseae",
+    "confidence": 92.49999973481408,
+    "models_used": 2
+  },
+  {
+    "symptom": "movement_stiffness",
+    "status": "SUCCESS",
+    "predicted_disease": "Peptic ulcer diseae",
+    "confidence": 92.5,
+    "models_used": 2
+  },
+  {
+    "symptom": "spinning_movements",
+    "status": "SUCCESS",
+    "predicted_disease": "Fungal infection",
+    "confidence": 100.0,
+    "models_used": 2
+  },
+  {
+    "symptom": "loss_of_balance",
+    "status": "SUCCESS",
+    "predicted_disease": "Hepatitis E",
+    "confidence": 92.04052418900847,
+    "models_used": 2
+  },
+  {
+    "symptom": "unsteadiness",
+    "status": "SUCCESS",
+    "predicted_disease": "Fungal infection",
+    "confidence": 100.0,
+    "models_used": 2
+  },
+  {
+    "symptom": "weakness_of_one_body_side",
+    "status": "SUCCESS",
+    "predicted_disease": "Hyperthyroidism",
+    "confidence": 92.5,
+    "models_used": 2
+  },
+  {
+    "symptom": "loss_of_smell",
+    "status": "SUCCESS",
+    "predicted_disease": "Drug Reaction",
+    "confidence": 48.857788650221,
+    "models_used": 2
+  },
+  {
+    "symptom": "bladder_discomfort",
+    "status": "SUCCESS",
+    "predicted_disease": "Urinary tract infection",
+    "confidence": 92.5,
+    "models_used": 2
+  },
+  {
+    "symptom": "foul_smell_of urine",
+    "status": "SUCCESS",
+    "predicted_disease": "Urinary tract infection",
+    "confidence": 92.5,
+    "models_used": 2
+  },
+  {
+    "symptom": "continuous_feel_of_urine",
+    "status": "SUCCESS",
+    "predicted_disease": "Urinary tract infection",
+    "confidence": 92.5,
+    "models_used": 2
+  },
+  {
+    "symptom": "passage_of_gases",
+    "status": "SUCCESS",
+    "predicted_disease": "Hypoglycemia",
+    "confidence": 100.0,
+    "models_used": 2
+  },
+  {
+    "symptom": "internal_itching",
+    "status": "SUCCESS",
+    "predicted_disease": "Hypoglycemia",
+    "confidence": 100.0,
+    "models_used": 2
+  },
+  {
+    "symptom": "toxic_look_(typhos)",
+    "status": "SUCCESS",
+    "predicted_disease": "Drug Reaction",
+    "confidence": 48.857788650221,
+    "models_used": 2
+  },
+  {
+    "symptom": "depression",
+    "status": "SUCCESS",
+    "predicted_disease": "Varicose veins",
+    "confidence": 100.0,
+    "models_used": 2
+  },
+  {
+    "symptom": "irritability",
+    "status": "SUCCESS",
+    "predicted_disease": "Varicose veins",
+    "confidence": 100.0,
+    "models_used": 2
+  },
+  {
+    "symptom": "muscle_pain",
+    "status": "SUCCESS",
+    "predicted_disease": "Heart attack",
+    "confidence": 100.0,
+    "models_used": 2
+  },
+  {
+    "symptom": "altered_sensorium",
+    "status": "SUCCESS",
+    "predicted_disease": "Hyperthyroidism",
+    "confidence": 92.5,
+    "models_used": 2
+  },
+  {
+    "symptom": "red_spots_over_body",
+    "status": "SUCCESS",
+    "predicted_disease": "Drug Reaction",
+    "confidence": 48.857788650221,
+    "models_used": 2
+  },
+  {
+    "symptom": "belly_pain",
+    "status": "SUCCESS",
+    "predicted_disease": "Drug Reaction",
+    "confidence": 48.857788650221,
+    "models_used": 2
+  },
+  {
+    "symptom": "abnormal_menstruation",
+    "status": "SUCCESS",
+    "predicted_disease": "Drug Reaction",
+    "confidence": 48.857788650221,
+    "models_used": 2
+  },
+  {
+    "symptom": "dischromic _patches",
+    "status": "SUCCESS",
+    "predicted_disease": "Malaria",
+    "confidence": 92.5,
+    "models_used": 2
+  },
+  {
+    "symptom": "watering_from_eyes",
+    "status": "SUCCESS",
+    "predicted_disease": "Drug Reaction",
+    "confidence": 92.5,
+    "models_used": 2
+  },
+  {
+    "symptom": "increased_appetite",
+    "status": "SUCCESS",
+    "predicted_disease": "Drug Reaction",
+    "confidence": 48.857788650221,
+    "models_used": 2
+  },
+  {
+    "symptom": "polyuria",
+    "status": "SUCCESS",
+    "predicted_disease": "Drug Reaction",
+    "confidence": 48.857788650221,
+    "models_used": 2
+  },
+  {
+    "symptom": "family_history",
+    "status": "SUCCESS",
+    "predicted_disease": "AIDS",
+    "confidence": 99.081048378062,
+    "models_used": 2
+  },
+  {
+    "symptom": "mucoid_sputum",
+    "status": "SUCCESS",
+    "predicted_disease": "AIDS",
+    "confidence": 100.0,
+    "models_used": 2
+  },
+  {
+    "symptom": "rusty_sputum",
+    "status": "SUCCESS",
+    "predicted_disease": "Drug Reaction",
+    "confidence": 48.857788650221,
+    "models_used": 2
+  },
+  {
+    "symptom": "lack_of_concentration",
+    "status": "SUCCESS",
+    "predicted_disease": "Hepatitis E",
+    "confidence": 92.5,
+    "models_used": 2
+  },
+  {
+    "symptom": "visual_disturbances",
+    "status": "SUCCESS",
+    "predicted_disease": "Varicose veins",
+    "confidence": 100.0,
+    "models_used": 2
+  },
+  {
+    "symptom": "receiving_blood_transfusion",
+    "status": "SUCCESS",
+    "predicted_disease": "Drug Reaction",
+    "confidence": 48.857788650221,
+    "models_used": 2
+  },
+  {
+    "symptom": "receiving_unsterile_injections",
+    "status": "SUCCESS",
+    "predicted_disease": "Drug Reaction",
+    "confidence": 48.857788650221,
+    "models_used": 2
+  },
+  {
+    "symptom": "coma",
+    "status": "SUCCESS",
+    "predicted_disease": "Drug Reaction",
+    "confidence": 48.857788650221,
+    "models_used": 2
+  },
+  {
+    "symptom": "stomach_bleeding",
+    "status": "SUCCESS",
+    "predicted_disease": "Drug Reaction",
+    "confidence": 48.857788650221,
+    "models_used": 2
+  },
+  {
+    "symptom": "distention_of_abdomen",
+    "status": "SUCCESS",
+    "predicted_disease": "Chronic cholestasis",
+    "confidence": 100.0,
+    "models_used": 2
+  },
+  {
+    "symptom": "history_of_alcohol_consumption",
+    "status": "SUCCESS",
+    "predicted_disease": "Chronic cholestasis",
+    "confidence": 100.0,
+    "models_used": 2
+  },
+  {
+    "symptom": "fluid_overload",
+    "status": "SUCCESS",
+    "predicted_disease": "Drug Reaction",
+    "confidence": 48.857788650221,
+    "models_used": 2
+  },
+  {
+    "symptom": "blood_in_sputum",
+    "status": "SUCCESS",
+    "predicted_disease": "Drug Reaction",
+    "confidence": 48.857788650221,
+    "models_used": 2
+  },
+  {
+    "symptom": "prominent_veins_on_calf",
+    "status": "SUCCESS",
+    "predicted_disease": "Psoriasis",
+    "confidence": 100.0,
+    "models_used": 2
+  },
+  {
+    "symptom": "palpitations",
+    "status": "SUCCESS",
+    "predicted_disease": "Drug Reaction",
+    "confidence": 48.857788650221,
+    "models_used": 2
+  },
+  {
+    "symptom": "painful_walking",
+    "status": "SUCCESS",
+    "predicted_disease": "Peptic ulcer diseae",
+    "confidence": 92.49999973481408,
+    "models_used": 2
+  },
+  {
+    "symptom": "pus_filled_pimples",
+    "status": "SUCCESS",
+    "predicted_disease": "GERD",
+    "confidence": 92.5,
+    "models_used": 2
+  },
+  {
+    "symptom": "blackheads",
+    "status": "SUCCESS",
+    "predicted_disease": "GERD",
+    "confidence": 92.5,
+    "models_used": 2
+  },
+  {
+    "symptom": "scurring",
+    "status": "SUCCESS",
+    "predicted_disease": "GERD",
+    "confidence": 92.5,
+    "models_used": 2
+  },
+  {
+    "symptom": "skin_peeling",
+    "status": "SUCCESS",
+    "predicted_disease": "Arthritis",
+    "confidence": 100.0,
+    "models_used": 2
+  },
+  {
+    "symptom": "silver_like_dusting",
+    "status": "SUCCESS",
+    "predicted_disease": "Arthritis",
+    "confidence": 100.0,
+    "models_used": 2
+  },
+  {
+    "symptom": "small_dents_in_nails",
+    "status": "SUCCESS",
+    "predicted_disease": "Arthritis",
+    "confidence": 100.0,
+    "models_used": 2
+  },
+  {
+    "symptom": "inflammatory_nails",
+    "status": "SUCCESS",
+    "predicted_disease": "Arthritis",
+    "confidence": 100.0,
+    "models_used": 2
+  },
+  {
+    "symptom": "blister",
+    "status": "SUCCESS",
+    "predicted_disease": "Pneumonia",
+    "confidence": 92.5,
+    "models_used": 2
+  },
+  {
+    "symptom": "red_sore_around_nose",
+    "status": "SUCCESS",
+    "predicted_disease": "Pneumonia",
+    "confidence": 92.5,
+    "models_used": 2
+  },
+  {
+    "symptom": "yellow_crust_ooze",
+    "status": "SUCCESS",
+    "predicted_disease": "Pneumonia",
+    "confidence": 92.5,
+    "models_used": 2
+  }
+]

@@ -1,0 +1,49 @@
+<!-- Reusable interactive map block -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<style>
+  .interactive-map-wrapper { margin: 10px 0; }
+  #interactive-map { height: 420px; width: 100%; border-radius: 12px; box-shadow: 0 6px 20px rgba(0,0,0,0.08); border: 1px solid #e3f2fd; }
+  .map-cta { margin-top: 12px; }
+</style>
+<div class="interactive-map-wrapper">
+  <div id="interactive-map"></div>
+  <div class="map-cta">
+    <button class="btn btn-primary" onclick="openInteractiveMapsSearch()">
+      <i class="fas fa-search me-1"></i>Search in Google Maps
+    </button>
+    <button class="btn btn-outline-primary" onclick="useInteractiveLocation()">
+      <i class="fas fa-location-dot me-1"></i>Use My Location
+    </button>
+  </div>
+</div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+(function(){
+  function init() {
+    try {
+      const mapEl = document.getElementById('interactive-map');
+      if (!mapEl) return;
+      const map = L.map('interactive-map').setView([19.0760,72.8777], 12);
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19, attribution: '© OpenStreetMap contributors'}).addTo(map);
+      window.interactiveMap = map;
+    } catch (e) {
+      console.warn('Interactive map init failed', e);
+    }
+  }
+  document.addEventListener('DOMContentLoaded', init);
+  window.openInteractiveMapsSearch = function(){
+    const q = encodeURIComponent('doctors in Mumbai');
+    window.open('https://www.google.com/maps/search/'+q, '_blank');
+  };
+  window.useInteractiveLocation = function(){
+    if (!navigator.geolocation) return alert('Geolocation not supported');
+    navigator.geolocation.getCurrentPosition(pos => {
+      const lat = pos.coords.latitude, lng = pos.coords.longitude;
+      if (window.interactiveMap) {
+        window.interactiveMap.setView([lat,lng],14);
+        L.marker([lat,lng]).addTo(window.interactiveMap).bindPopup('Your location').openPopup();
+      }
+    }, err => alert('Unable to get your location'));
+  };
+})();
+</script>
